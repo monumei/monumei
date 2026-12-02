@@ -175,9 +175,7 @@ const year = new Date().getFullYear();
   }
 
   @media (max-width: 760px) {
-    /* One column, centred. Left-aligned columns in a single stack leave the
-       whole right half of a phone empty and read as a layout that forgot to
-       collapse. */
+    /* One column, centred: left-aligned stacks leave half a phone screen empty. */
     .foot__inner {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--s6);

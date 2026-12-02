@@ -82,8 +82,7 @@
     active.clear();
     lastScroll = '';
 
-    // Sections outside the pinned stages reveal once and stay put, like the
-    // Endfield site: scrolling back up never un-plays them.
+    // Sections outside the pinned stages reveal once and stay revealed.
     revealIo?.disconnect();
     const pending = [
       ...document.querySelectorAll<HTMLElement>('.rise, .deck, .wipe, .power, .plate'),

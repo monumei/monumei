@@ -426,16 +426,15 @@ const bokeh = Array.from({ length: 46 }, () => ({
   }
 
   @media (max-width: 720px) {
-    /* The figure stays anchored to the bottom of the frame, as it is on
-       desktop. Pinning it to the top at a fixed 62vh left the artwork ending
-       a couple of hundred pixels short of the frame, and that hard horizontal
-       edge against the background is what read as the figure being cut off. */
+    /* The figure stays anchored to the bottom of the frame, as on desktop. Pinning it
+       to the top at a fixed 62vh left the artwork ending short of the frame, which
+       read as cut off. */
     .figure {
       align-items: flex-end;
     }
 
-    /* Still tall enough that the artwork bleeds past both side edges — below
-       roughly 65% it stops filling the width and its own frame edges show. */
+    /* Tall enough that the artwork bleeds past both side edges; below roughly 65% it
+       stops filling the width and its frame edges show. */
     .figure :global(img) {
       height: 74%;
       margin-inline-end: -6%;

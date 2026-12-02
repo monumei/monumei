@@ -131,9 +131,8 @@ const links = [
       margin var(--t-base) var(--spring);
   }
 
-  /* The readout swaps text as you scroll between sections. Cutting straight
-     from one word to the next reads as a glitch at this size, so the label
-     lifts out and drops back in around the change. */
+  /* The label lifts out and drops back in around a text swap; a straight cut reads as
+     a glitch at this size. */
   .isle__loc > span {
     display: inline-block;
     transition:
@@ -240,9 +239,8 @@ const links = [
   }
 
   @media (max-width: 720px) {
-    /* The capsule hugs its own row. The sheet is taken out of flow entirely —
-       as a flex item with flex-basis:100% it forced the closed capsule ~90px
-       wider than its contents, which is where the dead space came from. */
+    /* The sheet is out of flow: as a flex item with flex-basis:100% it forced the
+       closed capsule ~90px wider than its contents. */
     .isle__pill {
       position: relative;
       flex-wrap: nowrap;
@@ -256,9 +254,8 @@ const links = [
       left: 0;
       right: 0;
       grid-template-columns: 1fr;
-      /* minmax(0,…), not a bare 0fr: an fr track's automatic minimum is
-         min-content, so the sheet's own padding and border kept the closed
-         track 18px tall — a stray black bar hanging under the capsule. */
+      /* minmax(0, …), not a bare 0fr: an fr track's automatic minimum is min-content,
+         so the sheet's padding and border kept the closed track 18px tall. */
       grid-template-rows: minmax(0, 0fr);
       overflow: hidden;
       transition: grid-template-rows var(--t-slow) var(--spring);
@@ -268,9 +265,8 @@ const links = [
       grid-template-rows: minmax(0, 1fr);
     }
 
-    /* Background lives on the inner item so the 0fr track clips it away
-       completely when closed — a border on the reveal itself would still
-       draw a hairline. */
+    /* Background lives on the inner item so the 0fr track clips it when closed; a
+       border on the reveal itself would draw a hairline. */
     .isle__links {
       flex-direction: column;
       align-items: stretch;
@@ -289,8 +285,8 @@ const links = [
       padding: 12px var(--s4);
     }
 
-    /* The readout stays put on mobile: the sheet opens below rather than
-       taking the capsule's width, so nothing needs to make room for it. */
+    /* The readout stays on mobile: the sheet opens below instead of taking the
+       capsule's width. */
     .isle__pill:hover .isle__loc,
     .isle__pill:focus-within .isle__loc,
     .isle[data-open] .isle__pill .isle__loc {
@@ -395,9 +391,8 @@ const links = [
         return;
       }
 
-      // Pin the slot to its current width first, so swapping a short label for
-      // a long one animates the capsule open instead of snapping it. The pill
-      // itself is auto-width, so widening this slot carries the whole island.
+      // Pin the slot to its current width first so a short-to-long label swap
+      // animates instead of snapping.
       clearTimeout(swapTimer);
       clearTimeout(releaseTimer);
       wrap.style.width = `${loc.offsetWidth}px`;

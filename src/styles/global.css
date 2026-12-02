@@ -5,8 +5,6 @@
 @import '@fontsource-variable/jetbrains-mono';
 @import './tokens.css';
 
-/* ═══ RESET ══════════════════════════════════════════════════════════════ */
-
 *,
 *::before,
 *::after {
@@ -21,9 +19,8 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scrollbar-color: var(--chassis-4) var(--void);
-  /* `clip` rather than `hidden`: it stops sideways overflow without turning
-     the root into a scroll container, so position:sticky and the pinned
-     stages keep working. */
+  /* `clip`, not `hidden`: hidden makes the root a scroll container and breaks
+     position:sticky. */
   overflow-x: clip;
 }
 
@@ -34,9 +31,7 @@ html {
 }
 
 body {
-  /* Column layout so a short page (an empty log, a 404) still puts the footer
-     on the bottom edge instead of leaving it stranded mid-viewport with the
-     page ground showing underneath it. */
+  /* Column layout so a short page still puts the footer at the bottom edge. */
   display: flex;
   flex-direction: column;
   min-height: 100svh;
@@ -48,11 +43,9 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  /* `clip`, never `hidden`: hidden would make <body> a scroll container and
-     silently break every position:sticky descendant, so the pinned acts would
-     stop pinning. `clip` creates no scroll container, so sticky keeps working
-     while nothing can drag the page sideways. Set on both <html> and <body>
-     because iOS Safari will still let the body pan when only the root clips. */
+  /* `clip`, never `hidden`: hidden makes <body> a scroll container and breaks sticky.
+     Set on html and body because iOS Safari still pans the body when only the root
+     clips. */
   overflow-x: clip;
 }
 
@@ -103,17 +96,13 @@ a {
   color: var(--void);
 }
 
-/* Keyboard focus reads as a targeting bracket, in the world's own vocabulary. */
 :focus-visible {
   outline: 2px solid var(--sig);
   outline-offset: 3px;
 }
 
-/* ═══ LAYOUT ═════════════════════════════════════════════════════════════ */
-
-/* Takes the slack, so the footer is pushed to the bottom. `0 auto` rather than
-   `1 1 auto`: main must never be shrunk below its content, which would clip the
-   pinned scroll stages. */
+/* Takes the slack so the footer sits at the bottom. `0 auto`, not `1 1 auto`:
+   shrinking main would clip the pinned stages. */
 main {
   flex: 1 0 auto;
 }
@@ -130,13 +119,11 @@ main > :is(.sys, .act, .arail) {
   padding-inline: var(--gutter);
 }
 
-/* A reading column, for pages that are prose rather than chassis. */
 .rail--read {
   max-width: calc(var(--measure) + var(--gutter) * 2);
 }
 
-/* The nav is fixed, so anchor jumps must clear it or the heading lands
-   underneath the bar. */
+/* The nav is fixed, so anchor jumps need an offset to clear it. */
 :target,
 [id] {
   scroll-margin-top: 96px;
@@ -146,10 +133,6 @@ main > :is(.sys, .act, .arail) {
   margin-block-start: var(--flow, var(--s5));
 }
 
-/* ═══ TYPE ROLES ═════════════════════════════════════════════════════════ */
-
-/* Mono is reserved for data, measurement, code and machine readouts —
-   never as a costume for "this section is technical". */
 .data {
   font-family: var(--font-data);
   font-variant-numeric: tabular-nums;
@@ -242,11 +225,6 @@ main > :is(.sys, .act, .arail) {
   border: 1px solid var(--seam);
 }
 
-/* ═══ CHAMFER ════════════════════════════════════════════════════════════
-   One notch system, three sizes. Top-right and bottom-left cut — the
-   asymmetry is what stops it reading as a generic bevelled box.
-   ════════════════════════════════════════════════════════════════════════ */
-
 .notch-s {
   --notch: var(--notch-s);
 }
@@ -267,11 +245,6 @@ main > :is(.sys, .act, .arail) {
     0 calc(100% - var(--notch))
   );
 }
-
-/* ═══ PANEL ══════════════════════════════════════════════════════════════
-   A chassis panel: graphite face, machined seam, and a fine scanline
-   texture that reads as the diffusion film over an acrylic window.
-   ════════════════════════════════════════════════════════════════════════ */
 
 .panel {
   --notch: var(--notch-m);
@@ -309,12 +282,6 @@ main > :is(.sys, .act, .arail) {
   background: var(--chassis-0);
 }
 
-/* ═══ LED CHANNEL ════════════════════════════════════════════════════════
-   A recessed track with a light bar inside it. The fill animates from 0 to
-   100% when its module energizes — this is the site's one authored motion,
-   repeated as a system rather than scattered as an effect.
-   ════════════════════════════════════════════════════════════════════════ */
-
 .led-channel {
   position: relative;
   height: 2px;
@@ -346,12 +313,9 @@ main > :is(.sys, .act, .arail) {
 .led-channel--vert::before {
   transform-origin: top center;
   transform: scaleY(var(--fill, 0));
-  /* Stays lit along its whole length — a run that fades to near-black at the
-     bottom reads as a half-filled channel rather than a lit one. */
+  /* Stays lit along its whole length; a fade to near-black reads as half-filled. */
   background: linear-gradient(180deg, var(--led-hot), var(--led) 55%, #1b5ac9);
 }
-
-/* ═══ BRACKETS ═══════════════════════════════════════════════════════════ */
 
 .brackets {
   position: relative;
@@ -383,8 +347,6 @@ main > :is(.sys, .act, .arail) {
   border-right: 1px solid;
 }
 
-/* ═══ HAZARD ═════════════════════════════════════════════════════════════ */
-
 .hazard {
   background-image: repeating-linear-gradient(
     -45deg,
@@ -393,8 +355,6 @@ main > :is(.sys, .act, .arail) {
   );
   opacity: 0.22;
 }
-
-/* ═══ STATUS DOT ═════════════════════════════════════════════════════════ */
 
 .dot {
   width: 6px;
@@ -430,10 +390,6 @@ main > :is(.sys, .act, .arail) {
     opacity: 0.35;
   }
 }
-
-/* ═══ CONTROLS ═══════════════════════════════════════════════════════════
-   Every control is rebuilt in the chassis vocabulary. No stock buttons.
-   ════════════════════════════════════════════════════════════════════════ */
 
 .btn {
   --notch: var(--notch-s);
@@ -492,7 +448,6 @@ main > :is(.sys, .act, .arail) {
   border-color: var(--sig);
 }
 
-/* Sweep: light travelling across the acrylic face on hover. */
 .btn::after {
   content: '';
   position: absolute;
@@ -513,10 +468,6 @@ main > :is(.sys, .act, .arail) {
   transform: translateX(120%);
 }
 
-/* ═══ OVERLAYS ═══════════════════════════════════════════════════════════ */
-
-/* Vignette. The panels carry their own diffusion texture, so this stays a
-   single soft falloff rather than a second scanline field. */
 .chassis-grain {
   position: fixed;
   inset: 0;
@@ -525,29 +476,18 @@ main > :is(.sys, .act, .arail) {
   background: radial-gradient(125% 95% at 50% 45%, transparent 55%, rgb(0 0 0 / 0.6) 100%);
 }
 
-/* ═══ GRAIN ══════════════════════════════════════════════════════════════
-   Pixel grain over the whole page. Generated by an SVG turbulence filter
-   inlined as a data URI — no image request, no JS — then rendered with
-   `image-rendering: pixelated` so it resolves as discrete pixels rather
-   than the soft cloud turbulence gives you by default.
-
-   It sits above the art and below the UI, and it drifts in eight steps so
-   it reads as live film rather than a texture stuck to the glass.
-   ════════════════════════════════════════════════════════════════════════ */
+/* Pixel grain from an inlined SVG turbulence filter (no request, no JS), kept crisp
+   with `image-rendering: pixelated`. */
 
 .grain {
   position: fixed;
-  /* Exactly the viewport. It used to sit at inset:-60px and drift on a
-     transform, which put a fixed layer 60px past every edge — a reliable way
-     to give iOS Safari a phantom horizontal pan. The drift now moves the tiled
-     background instead of the element, so the box never leaves the screen. */
+  /* Exactly the viewport: a fixed layer inset -60px gave iOS Safari a phantom
+     horizontal pan, so the drift moves the tiled background instead. */
   inset: 0;
   z-index: calc(var(--z-grain) + 1);
   pointer-events: none;
-  /* No mix-blend-mode. Blending a fixed, full-viewport layer forces the
-     compositor to re-blend the whole screen every frame, which was costing
-     more than the grain is worth. Plain low opacity reads the same here
-     because the ground is already near-black. */
+  /* No mix-blend-mode: blending a fixed full-viewport layer re-blends the whole
+     screen every frame. */
   opacity: 0.055;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>");
   background-size: 180px 180px;
@@ -575,12 +515,6 @@ main > :is(.sys, .act, .arail) {
   }
 }
 
-/* ═══ SPINE ══════════════════════════════════════════════════════════════
-   One LED running the full height of the window, filling with how far
-   through the document the reader is. It is the only element that persists
-   across every act, which is what makes the page feel like one object.
-   ════════════════════════════════════════════════════════════════════════ */
-
 .spine {
   position: fixed;
   inset: 0 auto 0 0;
@@ -606,20 +540,16 @@ main > :is(.sys, .act, .arail) {
   }
 }
 
-/* ═══ STAGES ═════════════════════════════════════════════════════════════
-   Pinned stages (hero, Systems) publish `--p` and scrub against scroll.
-   Everything else plays once on entry, the way the Endfield site does it:
-   ScrollEngine sets `data-in` when an element reaches the viewport and the
-   keyframes below run from there. Hidden states are gated on `.js`, so
-   without the script the page is an ordinary finished document.
-   ════════════════════════════════════════════════════════════════════════ */
+/* Pinned stages (hero, Systems) publish `--p` and scrub against scroll. Everything
+   else plays once when ScrollEngine sets `data-in`. Hidden states are gated on `.js`,
+   so the page works without the script. */
 
 [data-stage] {
   --p: 0;
 }
 
-/* `backwards`, not `both`: once the entrance ends the element hands its
-   transform back, so card hover motion keeps working. */
+/* `backwards`, not `both`: the element hands its transform back after the entrance so
+   hover motion still works. */
 .js .rise:not([data-in]),
 .js .deck:not([data-in]) > *,
 .js .wipe:not([data-in]),
@@ -665,7 +595,6 @@ main > :is(.sys, .act, .arail) {
   animation: wipe var(--t-slow) var(--ease-snap) backwards;
 }
 
-/* The shell is a screen, so it powers on with a stutter instead of sliding. */
 .js .power[data-in] {
   animation: flicker 900ms linear backwards;
 }
@@ -719,8 +648,6 @@ main > :is(.sys, .act, .arail) {
   }
 }
 
-/* ═══ UTILITIES ══════════════════════════════════════════════════════════ */
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -764,8 +691,6 @@ main > :is(.sys, .act, .arail) {
   clip-path: none;
 }
 
-/* A ledger: full-width ruled rows. Used by the Blog, so it never reads as
-   another grid of cards. */
 .ledger {
   display: flex;
   flex-direction: column;

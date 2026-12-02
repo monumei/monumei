@@ -9,9 +9,7 @@
   </form>
 
   <figure class="lb__figure">
-    {/* Starts on a transparent pixel rather than an empty src. The viewer is
-        always populated before it opens, but an image element with no source is
-        a broken-image box the moment that ordering is ever wrong. */}
+    {/* Starts on a transparent pixel, not an empty src, so a missing source never shows a broken-image box. */}
     <img class="lb__img" id="lb-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
 
     <figcaption class="lb__cap">
