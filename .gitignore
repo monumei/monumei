@@ -22,5 +22,7 @@ node_modules/
 DESIGN.md
 PRODUCT.md
 docs/
+openspec/
+.agents/
 .vercel
 .env*
